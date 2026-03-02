@@ -54,29 +54,29 @@ jobs:
       - run: npm ci
 
       - name: Build
-        working-directory: packages/lexical-pdf
+        working-directory: packages/lexical-pdf-wasm
         run: npm run build
 
       - name: Typecheck
-        working-directory: packages/lexical-pdf
+        working-directory: packages/lexical-pdf-wasm
         run: npm run typecheck
 
       - name: Lint
-        working-directory: packages/lexical-pdf
+        working-directory: packages/lexical-pdf-wasm
         run: npm run lint
 
       - name: Format check
-        working-directory: packages/lexical-pdf
+        working-directory: packages/lexical-pdf-wasm
         run: npm run format:check
 
       - name: Unit tests
-        working-directory: packages/lexical-pdf
+        working-directory: packages/lexical-pdf-wasm
         run: npm test
 
       - name: Install Playwright browsers
-        working-directory: packages/lexical-pdf
+        working-directory: packages/lexical-pdf-wasm
         run: npx playwright install --with-deps chromium
 
       - name: E2E tests
-        working-directory: packages/lexical-pdf
+        working-directory: packages/lexical-pdf-wasm
         run: npm run test:e2e

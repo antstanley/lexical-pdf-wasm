@@ -1,6 +1,6 @@
-use lexical_pdf::config::TextStyle;
-use lexical_pdf::layout::elements::StyledSpan;
-use lexical_pdf::layout::text::wrap_text;
+use lexical_pdf_wasm::config::TextStyle;
+use lexical_pdf_wasm::layout::elements::StyledSpan;
+use lexical_pdf_wasm::layout::text::wrap_text;
 
 fn default_style() -> TextStyle {
     TextStyle::default()

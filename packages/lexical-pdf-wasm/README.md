@@ -1,11 +1,11 @@
-# lexical-pdf
+# lexical-pdf-wasm
 
 Generate PDFs from [Lexical](https://lexical.dev) editor state entirely in the browser. Powered by a Rust PDF engine compiled to WebAssembly.
 
 ## Install
 
 ```bash
-npm install lexical-pdf
+npm install lexical-pdf-wasm
 ```
 
 ESM-only. Works with any bundler that supports `import.meta.url` (Vite, Webpack 5, Rollup, esbuild, etc.).
@@ -13,7 +13,7 @@ ESM-only. Works with any bundler that supports `import.meta.url` (Vite, Webpack 
 ## Quick start
 
 ```js
-import { generatePdf } from "lexical-pdf";
+import { generatePdf } from "lexical-pdf-wasm";
 
 const pdfBytes = await generatePdf(editor.getEditorState().toJSON());
 ```
@@ -23,7 +23,7 @@ That's it. WASM loads automatically on first call.
 ## Download the PDF
 
 ```js
-import { generatePdf } from "lexical-pdf";
+import { generatePdf } from "lexical-pdf-wasm";
 
 async function downloadPdf(editor) {
   const pdfBytes = await generatePdf(editor.getEditorState().toJSON());
@@ -88,7 +88,7 @@ const pdfBytes = await generatePdf(doc, {
 For large documents, run PDF generation off the main thread:
 
 ```js
-import { createPdfWorker } from "lexical-pdf";
+import { createPdfWorker } from "lexical-pdf-wasm";
 
 const worker = createPdfWorker();
 
@@ -123,7 +123,7 @@ const worker = createPdfWorker(new URL("./custom-path/worker.mjs", import.meta.u
 ```jsx
 import { useState } from "react";
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
-import { generatePdf } from "lexical-pdf";
+import { generatePdf } from "lexical-pdf-wasm";
 
 function ExportPdfButton() {
   const [editor] = useLexicalComposerContext();
@@ -160,7 +160,7 @@ function ExportPdfButton() {
 
 ```svelte
 <script>
-  import { generatePdf } from "lexical-pdf";
+  import { generatePdf } from "lexical-pdf-wasm";
 
   let { editor } = $props();
   let exporting = $state(false);
@@ -195,7 +195,7 @@ function ExportPdfButton() {
 By default, WASM loads on the first `generatePdf()` or `version()` call. To load it earlier (e.g., while the user is editing):
 
 ```js
-import { init } from "lexical-pdf";
+import { init } from "lexical-pdf-wasm";
 
 // Fire and forget — subsequent calls won't reload
 init();
@@ -204,7 +204,7 @@ init();
 ## Other functions
 
 ```js
-import { version } from "lexical-pdf";
+import { version } from "lexical-pdf-wasm";
 
 const v = await version(); // e.g. "0.1.0"
 ```

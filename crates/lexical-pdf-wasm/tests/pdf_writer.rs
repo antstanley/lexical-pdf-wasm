@@ -1,5 +1,5 @@
-use lexical_pdf::pdf::objects::PdfDocument;
-use lexical_pdf::pdf::stream::ContentStream;
+use lexical_pdf_wasm::pdf::objects::PdfDocument;
+use lexical_pdf_wasm::pdf::stream::ContentStream;
 
 #[test]
 fn write_minimal_pdf() {

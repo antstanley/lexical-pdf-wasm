@@ -1,6 +1,6 @@
-use lexical_pdf::config::{Color, HeaderFooter, HorizontalAlign, PdfConfig};
-use lexical_pdf::layout::elements::{LayoutElement, ListItem, StyledSpan};
-use lexical_pdf::layout::pagination::paginate;
+use lexical_pdf_wasm::config::{Color, HeaderFooter, HorizontalAlign, PdfConfig};
+use lexical_pdf_wasm::layout::elements::{LayoutElement, ListItem, StyledSpan};
+use lexical_pdf_wasm::layout::pagination::paginate;
 
 fn span(text: &str) -> StyledSpan {
     StyledSpan { text: text.into(), ..Default::default() }
@@ -143,8 +143,8 @@ fn ordered_list_start_offset_markers() {
 #[test]
 fn table_pagination_produces_boxes() {
     let json = include_str!("fixtures/table-simple.json");
-    let state: lexical_pdf::lexical::types::EditorState = serde_json::from_str(json).unwrap();
-    let elements = lexical_pdf::lexical::walker::walk(&state);
+    let state: lexical_pdf_wasm::lexical::types::EditorState = serde_json::from_str(json).unwrap();
+    let elements = lexical_pdf_wasm::lexical::walker::walk(&state);
     let config = PdfConfig::default();
     let pages = paginate(&elements, &config);
     assert_eq!(pages.len(), 1);

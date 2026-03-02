@@ -1,5 +1,5 @@
-use lexical_pdf::config::{Color, HeaderFooter, PdfConfig};
-use lexical_pdf::lexical::types::EditorState;
+use lexical_pdf_wasm::config::{Color, HeaderFooter, PdfConfig};
+use lexical_pdf_wasm::lexical::types::EditorState;
 
 /// Verify a PDF has valid structure: header, xref, EOF.
 fn assert_valid_pdf(bytes: &[u8]) {
@@ -17,7 +17,7 @@ fn generate_from_fixture(fixture: &str) -> Vec<u8> {
     ).unwrap_or_else(|_| panic!("Missing fixture: {}", fixture));
     let state: EditorState = serde_json::from_str(&json).unwrap();
     let config = PdfConfig::default();
-    let bytes = lexical_pdf::generate_pdf(&state, &config).unwrap();
+    let bytes = lexical_pdf_wasm::generate_pdf(&state, &config).unwrap();
     assert_valid_pdf(&bytes);
     bytes
 }
@@ -74,7 +74,7 @@ fn generate_pdf_with_table() {
 #[test]
 fn generate_pdf_from_json_api() {
     let json = include_str!("fixtures/simple-paragraph.json");
-    let bytes = lexical_pdf::generate_pdf_from_json(json).unwrap();
+    let bytes = lexical_pdf_wasm::generate_pdf_from_json(json).unwrap();
     assert_valid_pdf(&bytes);
 }
 
@@ -83,7 +83,7 @@ fn generate_pdf_empty_document() {
     let json = r#"{"root":{"type":"root","children":[],"direction":null,"format":"","indent":0,"version":1}}"#;
     let state: EditorState = serde_json::from_str(json).unwrap();
     let config = PdfConfig::default();
-    let bytes = lexical_pdf::generate_pdf(&state, &config).unwrap();
+    let bytes = lexical_pdf_wasm::generate_pdf(&state, &config).unwrap();
     assert!(bytes.len() > 50);
     assert_eq!(&bytes[..5], b"%PDF-");
 }
@@ -95,7 +95,7 @@ fn generate_pdf_with_metadata() {
     let mut config = PdfConfig::default();
     config.title = Some("Test Document".into());
     config.author = Some("Test Author".into());
-    let bytes = lexical_pdf::generate_pdf(&state, &config).unwrap();
+    let bytes = lexical_pdf_wasm::generate_pdf(&state, &config).unwrap();
     let text = String::from_utf8_lossy(&bytes);
     assert!(text.contains("/Title (Test Document)"));
     assert!(text.contains("/Author (Test Author)"));
@@ -114,7 +114,7 @@ fn generate_pdf_with_custom_footer() {
         font_size: 9.0,
         color: Color::GRAY,
     });
-    let bytes = lexical_pdf::generate_pdf(&state, &config).unwrap();
+    let bytes = lexical_pdf_wasm::generate_pdf(&state, &config).unwrap();
     assert_valid_pdf(&bytes);
 }
 
@@ -128,13 +128,13 @@ fn generate_pdf_with_non_ascii() {
     }],"direction":"ltr","format":"","indent":0,"version":1}}"#;
     let state: EditorState = serde_json::from_str(json).unwrap();
     let config = PdfConfig::default();
-    let bytes = lexical_pdf::generate_pdf(&state, &config).unwrap();
+    let bytes = lexical_pdf_wasm::generate_pdf(&state, &config).unwrap();
     assert_valid_pdf(&bytes);
 }
 
 #[test]
 fn generate_pdf_from_invalid_json_returns_error() {
-    let result = lexical_pdf::generate_pdf_from_json("not valid json{{{");
+    let result = lexical_pdf_wasm::generate_pdf_from_json("not valid json{{{");
     assert!(result.is_err());
     let err = result.unwrap_err();
     assert!(err.contains("JSON parse error"), "Error should mention JSON: {}", err);

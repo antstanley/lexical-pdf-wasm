@@ -1,16 +1,16 @@
-# lexical-pdf
+# lexical-pdf-wasm
 
 Convert Lexical editor JSON to PDF — in the browser, in Node, or from the CLI.
 
 ## What this is
 
-A Rust library compiled to WebAssembly, wrapped in a TypeScript package published as `lexical-pdf` on npm. It takes a Lexical `EditorState` JSON object and returns PDF bytes.
+A Rust library compiled to WebAssembly, wrapped in a TypeScript package published as `lexical-pdf-wasm` on npm. It takes a Lexical `EditorState` JSON object and returns PDF bytes.
 
 ## Repository layout
 
 ```
-lexical-pdf/
-├── crates/lexical-pdf/          # Rust crate (core logic + WASM bindings)
+lexical-pdf-wasm/
+├── crates/lexical-pdf-wasm/          # Rust crate (core logic + WASM bindings)
 │   ├── src/
 │   │   ├── lib.rs               # Public API: generate_pdf(), version()
 │   │   ├── wasm.rs              # wasm-bindgen exports
@@ -38,7 +38,7 @@ lexical-pdf/
 │       ├── pdf_writer.rs
 │       └── integration.rs
 │
-├── packages/lexical-pdf/        # TypeScript npm package
+├── packages/lexical-pdf-wasm/        # TypeScript npm package
 │   ├── src/
 │   │   ├── index.ts             # generatePdf(), init(), version()
 │   │   ├── types.ts             # PdfConfig, PageConfig, Margins TS types
@@ -66,7 +66,7 @@ lexical-pdf/
 │   ├── CONTRIBUTING.md          # How to set up, build, test, lint
 │   ├── ARCHITECTURE.md          # Pipeline, module responsibilities, data flow
 │   ├── PUBLISHING.md            # How to release the npm package
-│   ├── specs/lexical-pdf.md     # Full specification (input format, API, non-goals)
+│   ├── specs/lexical-pdf-wasm.md     # Full specification (input format, API, non-goals)
 │   └── plans/                   # Historical design & implementation plans
 │
 ├── Cargo.toml                   # Rust workspace root
@@ -86,19 +86,19 @@ lexical-pdf/
 - Native (x86_64/aarch64) — for `cargo test` and future CLI
 
 **Two npm entry points**:
-- `lexical-pdf` (main) — `generatePdf()`, `version()`, `init()`
-- `lexical-pdf/worker` — Web Worker entry that loads WASM independently
+- `lexical-pdf-wasm` (main) — `generatePdf()`, `version()`, `init()`
+- `lexical-pdf-wasm/worker` — Web Worker entry that loads WASM independently
 
 ## Quick reference
 
 | Task | Command | Where |
 |------|---------|-------|
-| Build everything | `npm run build` | `packages/lexical-pdf/` |
-| Build WASM only | `npm run build:wasm` | `packages/lexical-pdf/` |
-| Build TS only | `npm run build:js` | `packages/lexical-pdf/` |
+| Build everything | `npm run build` | `packages/lexical-pdf-wasm/` |
+| Build WASM only | `npm run build:wasm` | `packages/lexical-pdf-wasm/` |
+| Build TS only | `npm run build:js` | `packages/lexical-pdf-wasm/` |
 | Rust tests | `cargo nextest run` | repo root |
-| TS unit tests | `npm test` | `packages/lexical-pdf/` |
-| Browser e2e tests | `npm run test:e2e` | `packages/lexical-pdf/` |
-| All TS tests | `npm run test:all` | `packages/lexical-pdf/` |
-| Format | `npm run format` | `packages/lexical-pdf/` |
-| Lint | `npm run lint` | `packages/lexical-pdf/` |
+| TS unit tests | `npm test` | `packages/lexical-pdf-wasm/` |
+| Browser e2e tests | `npm run test:e2e` | `packages/lexical-pdf-wasm/` |
+| All TS tests | `npm run test:all` | `packages/lexical-pdf-wasm/` |
+| Format | `npm run format` | `packages/lexical-pdf-wasm/` |
+| Lint | `npm run lint` | `packages/lexical-pdf-wasm/` |

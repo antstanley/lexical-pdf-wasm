@@ -1,6 +1,6 @@
-use lexical_pdf::layout::elements::LayoutElement;
-use lexical_pdf::lexical::types::EditorState;
-use lexical_pdf::lexical::walker::walk;
+use lexical_pdf_wasm::layout::elements::LayoutElement;
+use lexical_pdf_wasm::lexical::types::EditorState;
+use lexical_pdf_wasm::lexical::walker::walk;
 
 #[test]
 fn walk_simple_paragraph() {

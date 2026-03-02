@@ -1,5 +1,5 @@
 // Self-contained worker: loads WASM and handles messages.
-import wasmInit, { generate_pdf, version } from "../wasm/lexical_pdf.js";
+import wasmInit, { generate_pdf, version } from "../wasm/lexical_pdf_wasm.js";
 
 let ready: Promise<unknown> | null = null;
 

@@ -1,5 +1,5 @@
 {
-  "name": "lexical-pdf",
+  "name": "lexical-pdf-wasm",
   "version": "0.1.0",
   "files": [
     "dist"
@@ -17,7 +17,7 @@
   },
   "scripts": {
     "build:wasm": "../../scripts/build-wasm.sh",
-    "build:js": "tsdown && cp wasm/lexical_pdf_bg.wasm dist/",
+    "build:js": "tsdown && cp wasm/lexical_pdf_wasm_bg.wasm dist/",
     "build": "npm run build:wasm && npm run build:js",
     "test": "vitest run",
     "test:e2e": "playwright test",

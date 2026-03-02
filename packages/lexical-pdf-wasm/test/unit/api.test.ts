@@ -14,8 +14,8 @@ let wasm: {
 };
 
 beforeAll(async () => {
-  wasm = await import(join(wasmDir, "lexical_pdf.js"));
-  const wasmBytes = await readFile(join(wasmDir, "lexical_pdf_bg.wasm"));
+  wasm = await import(join(wasmDir, "lexical_pdf_wasm.js"));
+  const wasmBytes = await readFile(join(wasmDir, "lexical_pdf_wasm_bg.wasm"));
   await wasm.default(wasmBytes);
 });
 

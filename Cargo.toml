@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/lexical-pdf"]
+members = ["crates/lexical-pdf-wasm"]
 
 [profile.release]
 lto = true

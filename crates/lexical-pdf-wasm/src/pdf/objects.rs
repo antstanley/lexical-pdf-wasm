@@ -179,7 +179,7 @@ impl PdfDocument {
             if let Some(author) = &self.info_author {
                 info.push_str(&format!("/Author ({}) ", escape_pdf_str(author)));
             }
-            info.push_str("/Producer (lexical-pdf) ");
+            info.push_str("/Producer (lexical-pdf-wasm) ");
             info.push_str(">>");
             self.add_object(id, info.into_bytes());
             Some(id)

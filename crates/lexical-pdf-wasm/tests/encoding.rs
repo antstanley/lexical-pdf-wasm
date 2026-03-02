@@ -1,4 +1,4 @@
-use lexical_pdf::pdf::encoding::{escape_pdf_str, format_f32, to_win_ansi};
+use lexical_pdf_wasm::pdf::encoding::{escape_pdf_str, format_f32, to_win_ansi};
 
 // --- to_win_ansi ---
 

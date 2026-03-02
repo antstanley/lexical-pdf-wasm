@@ -1,5 +1,5 @@
-use lexical_pdf::config::FontFamily;
-use lexical_pdf::pdf::fonts::{char_width, pdf_font_name, text_width, text_width_pt};
+use lexical_pdf_wasm::config::FontFamily;
+use lexical_pdf_wasm::pdf::fonts::{char_width, pdf_font_name, text_width, text_width_pt};
 
 #[test]
 fn helvetica_space_width() {

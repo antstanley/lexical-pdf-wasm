@@ -2,7 +2,7 @@
 
 ## What gets published
 
-The npm package `lexical-pdf` ships only the `dist/` directory:
+The npm package `lexical-pdf-wasm` ships only the `dist/` directory:
 
 ```
 dist/
@@ -27,7 +27,7 @@ Two export paths:
 ## Pre-publish checklist
 
 ```bash
-cd packages/lexical-pdf
+cd packages/lexical-pdf-wasm
 
 # 1. Ensure clean working tree
 git status
@@ -51,7 +51,7 @@ cat package.json | grep '"version"'
 ## Publishing to npm
 
 ```bash
-cd packages/lexical-pdf
+cd packages/lexical-pdf-wasm
 
 # Bump version
 npm version patch   # or: minor, major, or explicit version
@@ -64,14 +64,14 @@ The package is ESM-only (`"type": "module"`). No CJS build is provided.
 
 ## Version management
 
-The npm package version (`packages/lexical-pdf/package.json`) and the Rust crate version (`crates/lexical-pdf/Cargo.toml`) are maintained independently but should be kept in sync for releases. The `version()` API returns the Rust crate version (via `env!("CARGO_PKG_VERSION")`).
+The npm package version (`packages/lexical-pdf-wasm/package.json`) and the Rust crate version (`crates/lexical-pdf-wasm/Cargo.toml`) are maintained independently but should be kept in sync for releases. The `version()` API returns the Rust crate version (via `env!("CARGO_PKG_VERSION")`).
 
 ## Consumer usage
 
 ### Browser (main thread)
 
 ```js
-import { generatePdf, version } from 'lexical-pdf';
+import { generatePdf, version } from 'lexical-pdf-wasm';
 
 const v = await version();
 const pdfBytes = await generatePdf(editorState.toJSON());
@@ -83,7 +83,7 @@ WASM loads automatically on first call via `fetch()` relative to `import.meta.ur
 ### Browser (Web Worker)
 
 ```js
-import { createPdfWorker } from 'lexical-pdf';
+import { createPdfWorker } from 'lexical-pdf-wasm';
 
 const worker = createPdfWorker();
 const pdfBytes = await worker.generatePdf(editorState.toJSON());
@@ -99,9 +99,9 @@ If running in an environment without `fetch` or `import.meta.url` support, impor
 
 ```js
 import { readFile } from 'node:fs/promises';
-import initWasm, { generate_pdf, version } from 'lexical-pdf/wasm/lexical_pdf.js';
+import initWasm, { generate_pdf, version } from 'lexical-pdf-wasm/wasm/lexical_pdf.js';
 
-const wasmBytes = await readFile('node_modules/lexical-pdf/dist/lexical_pdf_bg.wasm');
+const wasmBytes = await readFile('node_modules/lexical-pdf-wasm/dist/lexical_pdf_bg.wasm');
 await initWasm(wasmBytes);
 const pdfBytes = generate_pdf(JSON.stringify({ doc: editorState }));
 ```

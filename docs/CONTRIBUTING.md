@@ -13,11 +13,11 @@
 
 ```bash
 # Clone and install
-git clone <repo-url> && cd lexical-pdf
+git clone <repo-url> && cd lexical-pdf-wasm
 npm install                          # installs root + workspace deps
 
 # Build WASM + TS
-cd packages/lexical-pdf
+cd packages/lexical-pdf-wasm
 npm run build                        # build:wasm then build:js
 
 # Install Playwright browser (first time only)
@@ -26,7 +26,7 @@ npx playwright install chromium
 
 ## Build commands
 
-All commands run from `packages/lexical-pdf/`:
+All commands run from `packages/lexical-pdf-wasm/`:
 
 ```bash
 npm run build          # Full build: WASM → wasm-bindgen → tsdown → copy .wasm
@@ -36,7 +36,7 @@ npm run build:js       # tsdown bundle + copy .wasm to dist/
 
 The build pipeline:
 1. `cargo build --target wasm32-unknown-unknown --release --features wasm`
-2. `wasm-bindgen` generates JS glue + `.d.ts` → `packages/lexical-pdf/wasm/`
+2. `wasm-bindgen` generates JS glue + `.d.ts` → `packages/lexical-pdf-wasm/wasm/`
 3. `wasm-opt -Oz` shrinks the binary (skipped if not installed)
 4. `tsdown` bundles `src/index.ts` and `src/worker.ts` → `dist/`
 5. `.wasm` file is copied from `wasm/` to `dist/`
@@ -51,7 +51,7 @@ cargo test                    # standard runner
 cargo nextest run             # faster parallel runner (if installed)
 ```
 
-Test files in `crates/lexical-pdf/tests/`:
+Test files in `crates/lexical-pdf-wasm/tests/`:
 - `encoding.rs` — WinAnsi encoding, float formatting, string escaping
 - `font_metrics.rs` — character widths, text measurement, font name mapping
 - `text_layout.rs` — word wrapping algorithm
@@ -63,7 +63,7 @@ Test files in `crates/lexical-pdf/tests/`:
 ### TypeScript unit tests (vitest)
 
 ```bash
-cd packages/lexical-pdf
+cd packages/lexical-pdf-wasm
 npm test                      # or: npx vitest run
 ```
 
@@ -79,7 +79,7 @@ Tests:
 ### Browser e2e tests (Playwright)
 
 ```bash
-cd packages/lexical-pdf
+cd packages/lexical-pdf-wasm
 npm run test:e2e              # or: npx playwright test
 ```
 
@@ -95,14 +95,14 @@ Tests in `test/e2e/browser.spec.ts`:
 ### Run everything
 
 ```bash
-cd packages/lexical-pdf
+cd packages/lexical-pdf-wasm
 npm run test:all              # vitest then playwright
 ```
 
 ## Linting and formatting
 
 ```bash
-cd packages/lexical-pdf
+cd packages/lexical-pdf-wasm
 npm run lint                  # oxlint — zero-config linter
 npm run lint:fix              # oxlint --fix
 npm run format                # oxfmt — formats all JS/TS/HTML in place
@@ -117,36 +117,36 @@ cargo clippy                  # lint
 
 ## Making changes
 
-### Rust changes (crates/lexical-pdf/)
+### Rust changes (crates/lexical-pdf-wasm/)
 
-1. Edit Rust source in `crates/lexical-pdf/src/`
+1. Edit Rust source in `crates/lexical-pdf-wasm/src/`
 2. Run `cargo test` to validate
-3. Rebuild WASM: `cd packages/lexical-pdf && npm run build:wasm`
+3. Rebuild WASM: `cd packages/lexical-pdf-wasm && npm run build:wasm`
 4. Rebuild TS bundle: `npm run build:js`
 5. Run TS tests: `npm run test:all`
 
-### TypeScript changes (packages/lexical-pdf/src/)
+### TypeScript changes (packages/lexical-pdf-wasm/src/)
 
-1. Edit TypeScript source in `packages/lexical-pdf/src/`
+1. Edit TypeScript source in `packages/lexical-pdf-wasm/src/`
 2. Rebuild: `npm run build:js`
 3. Run tests: `npm run test:all`
 4. Format: `npm run format`
 
 ### Adding a new Lexical node type
 
-1. Add the variant to the `LexicalNode` enum in `crates/lexical-pdf/src/lexical/types.rs`
-2. Handle it in the `walk_node()` function in `crates/lexical-pdf/src/lexical/walker.rs`
-3. If it needs a new layout element, add a variant to `LayoutElement` in `crates/lexical-pdf/src/layout/elements.rs`
-4. Handle measurement/pagination in `crates/lexical-pdf/src/layout/pagination.rs`
-5. Handle rendering in `crates/lexical-pdf/src/pdf/render.rs`
-6. Add a test fixture JSON in `crates/lexical-pdf/tests/fixtures/`
-7. Add integration test in `crates/lexical-pdf/tests/integration.rs`
+1. Add the variant to the `LexicalNode` enum in `crates/lexical-pdf-wasm/src/lexical/types.rs`
+2. Handle it in the `walk_node()` function in `crates/lexical-pdf-wasm/src/lexical/walker.rs`
+3. If it needs a new layout element, add a variant to `LayoutElement` in `crates/lexical-pdf-wasm/src/layout/elements.rs`
+4. Handle measurement/pagination in `crates/lexical-pdf-wasm/src/layout/pagination.rs`
+5. Handle rendering in `crates/lexical-pdf-wasm/src/pdf/render.rs`
+6. Add a test fixture JSON in `crates/lexical-pdf-wasm/tests/fixtures/`
+7. Add integration test in `crates/lexical-pdf-wasm/tests/integration.rs`
 
 ### Adding a new config option
 
-1. Add the field to the relevant struct in `crates/lexical-pdf/src/config.rs`
+1. Add the field to the relevant struct in `crates/lexical-pdf-wasm/src/config.rs`
 2. Add a `Default` value
-3. If it affects the TypeScript API, mirror it in `packages/lexical-pdf/src/types.ts`
+3. If it affects the TypeScript API, mirror it in `packages/lexical-pdf-wasm/src/types.ts`
 4. Rebuild everything and test
 
 ## Project conventions

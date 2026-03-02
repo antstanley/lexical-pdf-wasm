@@ -1,11 +1,11 @@
-# lexical-pdf
+# lexical-pdf-wasm
 
 Generate PDFs from [Lexical](https://lexical.dev) editor state. Runs in the browser via WebAssembly — no server required.
 
 ## Install
 
 ```bash
-npm install lexical-pdf
+npm install lexical-pdf-wasm
 ```
 
 ## Usage
@@ -13,7 +13,7 @@ npm install lexical-pdf
 ### Generate a PDF
 
 ```js
-import { generatePdf } from "lexical-pdf";
+import { generatePdf } from "lexical-pdf-wasm";
 
 // Pass your Lexical EditorState JSON
 const pdfBytes = await generatePdf(editor.getEditorState().toJSON());
@@ -32,7 +32,7 @@ WASM loads automatically on first call. No setup needed.
 ### Off the main thread
 
 ```js
-import { createPdfWorker } from "lexical-pdf";
+import { createPdfWorker } from "lexical-pdf-wasm";
 
 const worker = createPdfWorker();
 const pdfBytes = await worker.generatePdf(editor.getEditorState().toJSON());
@@ -68,7 +68,7 @@ const pdfBytes = await generatePdf(doc, {
 - **[Architecture](docs/ARCHITECTURE.md)** — Pipeline, module responsibilities, data flow
 - **[Contributing](docs/CONTRIBUTING.md)** — Setup, building, testing, making changes
 - **[Publishing](docs/PUBLISHING.md)** — Release process and consumer usage
-- **[Specification](docs/specs/lexical-pdf.md)** — Full spec: input format, config, non-goals
+- **[Specification](docs/specs/lexical-pdf-wasm.md)** — Full spec: input format, config, non-goals
 
 ## License
 

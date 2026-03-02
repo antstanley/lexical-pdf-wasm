@@ -41,7 +41,7 @@ Lexical EditorState JSON
 
 ## Module responsibilities
 
-### `crates/lexical-pdf/src/`
+### `crates/lexical-pdf-wasm/src/`
 
 | Module | Role | Key types |
 |--------|------|-----------|
@@ -59,7 +59,7 @@ Lexical EditorState JSON
 | `pdf/stream.rs` | Content streams | `ContentStream` — PostScript operators (BT/ET, Tf, Td, Tj, re, rg, etc.) |
 | `pdf/render.rs` | Orchestrator | `render()` — ties everything together, iterates pages and boxes |
 
-### `packages/lexical-pdf/src/`
+### `packages/lexical-pdf-wasm/src/`
 
 | File | Role |
 |------|------|
